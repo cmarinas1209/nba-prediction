@@ -1,0 +1,46 @@
+{
+  "feature_set": "full",
+  "window": 5,
+  "train_start": 2015,
+  "half_life": 2.0,
+  "logreg_C": 10.0,
+  "features": [
+    "diff_offensiveRating_last5",
+    "diff_defensiveRating_last5",
+    "diff_netRating_last5",
+    "diff_pace_last5",
+    "diff_effectiveFieldGoalPercentage_last5",
+    "diff_teamTurnoverPercentage_last5",
+    "diff_offensiveReboundPercentage_last5",
+    "diff_freeThrowAttemptRate_last5",
+    "diff_offensiveRating_season",
+    "diff_defensiveRating_season",
+    "diff_netRating_season",
+    "diff_pace_season",
+    "diff_effectiveFieldGoalPercentage_season",
+    "diff_teamTurnoverPercentage_season",
+    "diff_offensiveReboundPercentage_season",
+    "diff_freeThrowAttemptRate_season",
+    "diff_win_pct",
+    "diff_elo",
+    "diff_rest_days",
+    "home_b2b",
+    "away_b2b",
+    "home_prev_road_streak",
+    "away_prev_road_streak",
+    "diff_games_last7",
+    "is_playoffs"
+  ],
+  "rf_params": {
+    "max_depth": 10,
+    "min_samples_leaf": 50,
+    "max_features": "sqrt"
+  },
+  "nn_params": {
+    "hidden": [
+      16
+    ],
+    "alpha": 1.0
+  },
+  "best_model": "Logistic regression"
+}
