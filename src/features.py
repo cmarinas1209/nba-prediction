@@ -183,12 +183,13 @@ def build_team_features(games, team_stats, upcoming=None, windows=WINDOWS):
 # --------------------------------------------------------------------------- game-level table
 def team_feature_columns(windows=WINDOWS):
     cols = [f"{c}_last{w}" for c in STATS for w in windows] + [f"{c}_season" for c in STATS]
-    return cols + ["win_pct", "games_played", "rest_days", "b2b", "prev_road_streak", "games_last7"]
+    from src.availability import AVAIL_COLS, ORACLE_COLS
+    return cols + ["win_pct", "games_played", "rest_days", "b2b", "prev_road_streak", "games_last7"] + AVAIL_COLS + ORACLE_COLS
 
 
 def build_game_table(games, team_feats, elo, windows=WINDOWS):
     """One row per game: home features, away features, differences and Elo."""
-    cols = team_feature_columns(windows)
+    cols = [c for c in team_feature_columns(windows) if c in team_feats.columns]
     keep = ["gameId", "teamId"] + cols
     home = team_feats.loc[team_feats["home"] == 1, keep].rename(columns={c: f"home_{c}" for c in cols})
     away = team_feats.loc[team_feats["home"] == 0, keep].rename(columns={c: f"away_{c}" for c in cols})
@@ -202,11 +203,13 @@ def build_game_table(games, team_feats, elo, windows=WINDOWS):
     return df.sort_values("gameDate").reset_index(drop=True)
 
 
-def build_dataset(path, min_season=2000, windows=WINDOWS):
+def build_dataset(path, min_season=2000, windows=WINDOWS, availability=True):
     """Return (history, upcoming): model-ready tables for completed and scheduled games.
 
     Elo is computed over the whole history (so 2000-01 starts with warmed-up
-    ratings); everything else uses min_season onward.
+    ratings); everything else uses min_season onward. availability=True adds the
+    player availability features from src/availability.py (reads the large
+    PlayerStatistics.csv, so it takes longer).
     """
     all_games = load_games(path)
     upcoming = load_upcoming(path, all_games)
@@ -215,6 +218,10 @@ def build_dataset(path, min_season=2000, windows=WINDOWS):
     games = all_games[all_games["season"] >= min_season]
     team_stats = load_team_stats(path, games["gameId"])
     team_feats = build_team_features(games, team_stats, upcoming, windows)
+    if availability:
+        from src.availability import build_availability, load_player_games
+        players = load_player_games(path, games)
+        team_feats = team_feats.merge(build_availability(team_feats, players), on=["teamId", "gameId"], how="left")
 
     history = build_game_table(games, team_feats, elo, windows)
     upcoming_tbl = build_game_table(upcoming, team_feats, elo, windows) if len(upcoming) else upcoming
@@ -234,6 +241,11 @@ def feature_set(name="full", window=10):
         "form+elo": form + ["diff_win_pct", "diff_elo"] + context,
         "full": form + season + ["diff_win_pct", "diff_elo"] + context,
     }
+    # player availability (notebook 07): lagged = known before tip-off; oracle = hindsight upper bound only
+    avail = ["diff_avail_missing_min", "diff_avail_missing_top3", "diff_avail_missing_pts_share"]
+    oracle = ["diff_oracle_missing_min", "diff_oracle_missing_top3", "diff_oracle_missing_pts_share"]
+    sets["full+avail"] = sets["full"] + avail
+    sets["full+oracle"] = sets["full"] + oracle
     return sets[name]
 
 

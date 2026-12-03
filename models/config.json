@@ -1,8 +1,8 @@
 {
-  "feature_set": "full",
+  "feature_set": "full+avail",
   "window": 5,
   "train_start": 2015,
-  "half_life": 2.0,
+  "half_life": 4.0,
   "logreg_C": 10.0,
   "features": [
     "diff_offensiveRating_last5",
@@ -29,16 +29,20 @@
     "home_prev_road_streak",
     "away_prev_road_streak",
     "diff_games_last7",
-    "is_playoffs"
+    "is_playoffs",
+    "diff_avail_missing_min",
+    "diff_avail_missing_top3",
+    "diff_avail_missing_pts_share"
   ],
   "rf_params": {
     "max_depth": 10,
-    "min_samples_leaf": 50,
+    "min_samples_leaf": 20,
     "max_features": "sqrt"
   },
   "nn_params": {
     "hidden": [
-      16
+      128,
+      64
     ],
     "alpha": 1.0
   },
