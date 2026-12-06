@@ -19,8 +19,9 @@ then tested live on the 2026-27 season. See README.md for results and setup.
    `data/model_predictions.parquet`, and adds `rf_params`, `nn_params`, `best_model` to the config
 5. `05_error_analysis`, `06_live_predictions`, `07_player_availability` read the above
 
-Re-running 03 overwrites `models/config.json`, so always re-run 04 after it. Markdown cells in 03, 05 and 07 quote specific
-numbers; update them if results change.
+Re-running 03 overwrites `models/config.json`, so always re-run 04 after it. Markdown cells in 03, 05 and 07, the README,
+and `presentation/PRESENTATION_BRIEF.md` (plus the chart copies in `presentation/figures/`) quote specific results; update them
+if results change.
 
 ## Rules that must not be broken
 - **No leakage.** Every feature uses only games completed before the game it describes. In `build_team_features`, per-game
