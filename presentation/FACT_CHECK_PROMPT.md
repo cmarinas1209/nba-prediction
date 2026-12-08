@@ -139,10 +139,11 @@ Two separate things. Do not mix them up.
 **J-b. Live log (`predictions/live_log.csv`):** predictions written down before tip-off.
 
 - J5. Logging started **Dec 3, 2026**. A game's prediction is refreshed on each run until tip-off, then frozen. Only predictions made before tip-off are scored. Times are US Eastern.
-- J6. Scored as of Dec 7, 2026 (games Dec 3-6): **14 games, 9 correct (64.3%)**, always-home 50.0%, log loss 0.554, Brier 0.188. 14 games is far too few to draw conclusions.
+- J6. Scored as of Dec 8, 2026 (games Dec 3-7): **18 games, 11 correct (61.1%)**, always-home 50.0%, log loss 0.608, Brier 0.212. 18 games is far too few to draw conclusions.
   - Dec 3-5 (5 of 7 right): right on Heat over Wizards, Cavaliers over Bulls, Trail Blazers over Jazz, Hawks over 76ers, Spurs over Mavericks; wrong on Pistons (54%) losing to Celtics and Trail Blazers (65%) losing to Grizzlies.
   - Dec 6 (4 of 7 right): right on Rockets over Suns, Jazz over Bucks, Timberwolves over Clippers, Nuggets over Kings; wrong on Cavaliers (54%) losing to Magic, Knicks (77%) losing to Wizards, Thunder (52%) losing to Lakers.
-- J7. Dec 7 games (Heat @ Pacers, Hornets @ Raptors, Nets @ Bulls, Warriors @ Pelicans) are logged but not yet scored. If the presentation states a larger live count dated after Dec 7, it cannot be checked against this list (mark Unverifiable, not wrong).
+  - Dec 7 (2 of 4 right): right on Raptors (63%) over Hornets 117-111, Warriors winning at Pelicans (Pelicans 45%); wrong on Pacers (36%) beating Heat, Bulls (66%) losing to Nets.
+- J7. Games from Dec 8 on are logged but not yet scored. If the presentation states a larger live count dated after Dec 8, it cannot be checked against this list (mark Unverifiable, not wrong).
 
 ## K. Wording rules to enforce
 

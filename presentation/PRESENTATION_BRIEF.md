@@ -238,7 +238,7 @@ Confusion matrix (logistic regression): 554 correct home picks, 328 correct away
 
 **Live test (2026-27).** Figure `06_1_live_cumulative_accuracy.png`.
 - **Already-played games:** on 274 games, the final model (trained only through 2025-26) is at **66.8%**, versus 64.6% for Elo alone and 52.2% for always home. This is a retroactive check, but it's still valid: the model never saw these seasons and every feature is pre-game.
-- **Advance predictions:** these are logged daily in `predictions/live_log.csv`, starting Dec 3, 2026. **Placeholder:** add the logged-prediction accuracy before presenting (run `.venv/bin/python -m src.live` and check "Live results so far").
+- **Advance predictions:** these are logged daily in `predictions/live_log.csv`, starting Dec 3, 2026. As of Dec 8 (games Dec 3-7): **11 of 18 correct (61.1%)**, versus 50.0% for always home; log loss 0.608, Brier 0.212. Far too few games to judge. Refresh before presenting (run `.venv/bin/python -m src.live` and check "Live results so far").
 
 ---
 
